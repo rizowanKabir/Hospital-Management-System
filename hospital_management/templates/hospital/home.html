@@ -1,0 +1,126 @@
+{% extends 'hospital/base.html' %}
+
+{% block title %}Home - Hospital Management System{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-4">Welcome to Hospital Management System</h1>
+        <p class="lead mb-4">Your Health is Our Priority - Quality Healthcare Services 24/7</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'doctors_list' %}" class="btn btn-light btn-lg">Find a Doctor</a>
+            {% if not user.is_authenticated %}
+            <a href="{% url 'register' %}" class="btn btn-outline-light btn-lg">Register Now</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Our Services</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card text-center p-4">
+                    <div class="card-body">
+                        <i class="bi bi-people fs-1 text-primary mb-3"></i>
+                        <h5 class="card-title">Expert Doctors</h5>
+                        <p class="card-text">Experienced and qualified doctors across various specializations</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center p-4">
+                    <div class="card-body">
+                        <i class="bi bi-calendar-check fs-1 text-primary mb-3"></i>
+                        <h5 class="card-title">Easy Appointments</h5>
+                        <p class="card-text">Book appointments online with just a few clicks</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center p-4">
+                    <div class="card-body">
+                        <i class="bi bi-clock-history fs-1 text-primary mb-3"></i>
+                        <h5 class="card-title">24/7 Service</h5>
+                        <p class="card-text">Emergency services available round the clock</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Departments Section -->
+{% if departments %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Our Departments</h2>
+        <div class="row g-4">
+            {% for department in departments %}
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ department.name }}</h5>
+                        <p class="card-text">{{ department.description|truncatewords:20 }}</p>
+                        <a href="{% url 'department_detail' department.pk %}" class="btn btn-outline-primary btn-sm">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'departments_list' %}" class="btn btn-primary">View All Departments</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Doctors Section -->
+{% if doctors %}
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Our Doctors</h2>
+        <div class="row g-4">
+            {% for doctor in doctors %}
+            <div class="col-md-3">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        {% if doctor.profile_picture %}
+                        <img src="{{ doctor.profile_picture.url }}" class="rounded-circle mb-3" width="100" height="100" alt="{{ doctor.user.get_full_name }}">
+                        {% else %}
+                        <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3" style="width: 100px; height: 100px; font-size: 2rem;">
+                            {{ doctor.user.first_name.0 }}{{ doctor.user.last_name.0 }}
+                        </div>
+                        {% endif %}
+                        <h5 class="card-title">Dr. {{ doctor.user.get_full_name }}</h5>
+                        <p class="card-text text-muted">{{ doctor.specialization }}</p>
+                        <p class="small">{{ doctor.department.name }}</p>
+                        <a href="{% url 'doctor_detail' doctor.pk %}" class="btn btn-outline-primary btn-sm">View Profile</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'doctors_list' %}" class="btn btn-primary">View All Doctors</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="mb-4">Ready to Get Started?</h2>
+        <p class="lead mb-4">Book your appointment today and take the first step towards better health</p>
+        {% if user.is_authenticated %}
+        <a href="{% url 'doctors_list' %}" class="btn btn-light btn-lg">Book Appointment</a>
+        {% else %}
+        <a href="{% url 'register' %}" class="btn btn-light btn-lg">Register Now</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

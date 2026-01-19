@@ -1,0 +1,137 @@
+{% extends 'hospital/base.html' %}
+
+{% block title %}Departments - Hospital Management System{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="bg-primary text-white py-5">
+    <div class="container">
+        <div class="text-center">
+            <i class="bi bi-hospital" style="font-size: 5rem; opacity: 0.8;"></i>
+            <h1 class="display-4 fw-bold mt-3">Our Departments</h1>
+            <p class="lead">Comprehensive healthcare services across multiple specialties</p>
+        </div>
+    </div>
+</section>
+
+<!-- Departments Grid -->
+<section class="py-5">
+    <div class="container">
+        {% if departments %}
+        <div class="row g-4">
+            {% for department in departments %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 department-card">
+                    <div class="card-body p-4">
+                        <div class="text-center mb-3">
+                            <div class="department-icon">
+                                {% if 'Cardiology' in department.name %}
+                                <i class="bi bi-heart-pulse text-danger"></i>
+                                {% elif 'Neurology' in department.name %}
+                                <i class="bi bi-activity text-primary"></i>
+                                {% elif 'Orthopedic' in department.name %}
+                                <i class="bi bi-bandaid text-warning"></i>
+                                {% elif 'Pediatric' in department.name %}
+                                <i class="bi bi-people text-info"></i>
+                                {% elif 'Emergency' in department.name %}
+                                <i class="bi bi-hospital text-danger"></i>
+                                {% elif 'Gynecology' in department.name %}
+                                <i class="bi bi-gender-female text-pink"></i>
+                                {% else %}
+                                <i class="bi bi-hospital-fill text-success"></i>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <h4 class="card-title text-center mb-3">{{ department.name }}</h4>
+                        <p class="card-text text-muted">{{ department.description|truncatewords:25 }}</p>
+                        
+                        <div class="d-grid gap-2 mt-4">
+                            <a href="{% url 'department_detail' department.pk %}" class="btn btn-outline-primary">
+                                <i class="bi bi-arrow-right-circle"></i> View Details
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-light text-center">
+                        <small class="text-muted">
+                            <i class="bi bi-calendar-plus"></i> Established {{ department.created_at|date:"Y" }}
+                        </small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-inbox text-muted" style="font-size: 5rem;"></i>
+            <h4 class="mt-3 text-muted">No departments available</h4>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Why Choose Our Hospital?</h2>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="text-center p-4">
+                    <i class="bi bi-award-fill text-primary" style="font-size: 3rem;"></i>
+                    <h5 class="mt-3">Award-Winning Care</h5>
+                    <p class="text-muted">Recognized for excellence in patient care</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center p-4">
+                    <i class="bi bi-people-fill text-success" style="font-size: 3rem;"></i>
+                    <h5 class="mt-3">Expert Specialists</h5>
+                    <p class="text-muted">Highly qualified medical professionals</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center p-4">
+                    <i class="bi bi-gear-fill text-info" style="font-size: 3rem;"></i>
+                    <h5 class="mt-3">Modern Equipment</h5>
+                    <p class="text-muted">State-of-the-art medical technology</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center p-4">
+                    <i class="bi bi-clock-fill text-warning" style="font-size: 3rem;"></i>
+                    <h5 class="mt-3">24/7 Emergency</h5>
+                    <p class="text-muted">Round-the-clock emergency services</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .department-card {
+        transition: all 0.3s ease;
+        border: none;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        border-radius: 15px;
+    }
+    
+    .department-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+    }
+    
+    .department-icon i {
+        font-size: 4rem;
+    }
+    
+    .card-title {
+        color: #2c3e50;
+        font-weight: 600;
+    }
+    
+    .card-footer {
+        border-radius: 0 0 15px 15px !important;
+        border-top: 1px solid #e9ecef;
+    }
+</style>
+{% endblock %}

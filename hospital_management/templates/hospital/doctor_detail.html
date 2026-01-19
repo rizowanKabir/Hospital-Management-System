@@ -1,0 +1,185 @@
+{% extends 'hospital/base.html' %}
+
+{% block title %}Dr. {{ doctor.user.get_full_name }} - Hospital Management System{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Doctor Profile Card -->
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-lg">
+                    <div class="card-body text-center p-4">
+                        {% if doctor.profile_picture %}
+                        <img src="{{ doctor.profile_picture.url }}" class="rounded-circle shadow mb-3" width="150" height="150" alt="{{ doctor.user.get_full_name }}">
+                        {% else %}
+                        <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center shadow mb-3" style="width: 150px; height: 150px; font-size: 4rem;">
+                            {{ doctor.user.first_name.0 }}{{ doctor.user.last_name.0 }}
+                        </div>
+                        {% endif %}
+                        
+                        <h3 class="mb-1">Dr. {{ doctor.user.get_full_name }}</h3>
+                        <p class="text-primary fw-bold mb-3">{{ doctor.specialization }}</p>
+                        
+                        <div class="d-grid gap-2">
+                            {% if user.is_authenticated and user.patient %}
+                            <a href="{% url 'book_appointment' doctor.pk %}" class="btn btn-primary btn-lg">
+                                <i class="bi bi-calendar-plus"></i> Book Appointment
+                            </a>
+                            {% elif user.is_authenticated %}
+                            <button class="btn btn-secondary btn-lg" disabled>
+                                Patient Login Required
+                            </button>
+                            {% else %}
+                            <a href="{% url 'login' %}" class="btn btn-primary btn-lg">
+                                <i class="bi bi-box-arrow-in-right"></i> Login to Book
+                            </a>
+                            {% endif %}
+                            <a href="{% url 'doctors_list' %}" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Back to Doctors
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Info Card -->
+                <div class="card shadow-sm mt-3">
+                    <div class="card-header bg-info text-white">
+                        <h6 class="mb-0"><i class="bi bi-info-circle"></i> Quick Information</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <i class="bi bi-hospital text-primary"></i>
+                            <strong>Department:</strong>
+                            <p class="mb-0">{{ doctor.department.name }}</p>
+                        </div>
+                        <div class="mb-3">
+                            <i class="bi bi-telephone text-success"></i>
+                            <strong>Phone:</strong>
+                            <p class="mb-0">{{ doctor.phone }}</p>
+                        </div>
+                        <div class="mb-3">
+                            <i class="bi bi-cash-coin text-warning"></i>
+                            <strong>Consultation Fee:</strong>
+                            <p class="mb-0 fs-5 fw-bold text-success">৳{{ doctor.consultation_fee }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctor Details -->
+            <div class="col-md-8">
+                <!-- Professional Information -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="bi bi-person-badge"></i> Professional Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="info-box p-3 bg-light rounded">
+                                    <i class="bi bi-award text-warning fs-3"></i>
+                                    <h6 class="mt-2 mb-1">Qualification</h6>
+                                    <p class="mb-0">{{ doctor.qualification }}</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="info-box p-3 bg-light rounded">
+                                    <i class="bi bi-briefcase text-info fs-3"></i>
+                                    <h6 class="mt-2 mb-1">Experience</h6>
+                                    <p class="mb-0">{{ doctor.experience_years }} Years</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="info-box p-3 bg-light rounded">
+                                    <i class="bi bi-heart-pulse text-danger fs-3"></i>
+                                    <h6 class="mt-2 mb-1">Specialization</h6>
+                                    <p class="mb-0">{{ doctor.specialization }}</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="info-box p-3 bg-light rounded">
+                                    <i class="bi bi-building text-success fs-3"></i>
+                                    <h6 class="mt-2 mb-1">Department</h6>
+                                    <p class="mb-0">{{ doctor.department.name }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Availability Schedule -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="bi bi-calendar-week"></i> Availability Schedule</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="schedule-item p-3 border-start border-5 border-primary mb-3">
+                                    <h6 class="text-primary mb-2">
+                                        <i class="bi bi-calendar3"></i> Available Days
+                                    </h6>
+                                    <p class="mb-0 fw-bold">{{ doctor.available_days }}</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="schedule-item p-3 border-start border-5 border-success mb-3">
+                                    <h6 class="text-success mb-2">
+                                        <i class="bi bi-clock"></i> Consultation Hours
+                                    </h6>
+                                    <p class="mb-0 fw-bold">{{ doctor.available_time }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="alert alert-info mb-0">
+                            <i class="bi bi-info-circle"></i>
+                            <strong>Note:</strong> Please arrive 10 minutes before your appointment time. 
+                            Emergency cases may cause delays in scheduled appointments.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Department Information -->
+                <div class="card shadow-sm">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0"><i class="bi bi-hospital"></i> About {{ doctor.department.name }}</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>{{ doctor.department.description }}</p>
+                        <a href="{% url 'department_detail' doctor.department.pk %}" class="btn btn-outline-primary">
+                            <i class="bi bi-arrow-right-circle"></i> View Department
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .card {
+        border-radius: 15px;
+        border: none;
+    }
+    
+    .card-header {
+        border-radius: 15px 15px 0 0 !important;
+        font-weight: 600;
+    }
+    
+    .info-box {
+        transition: all 0.3s ease;
+    }
+    
+    .info-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .schedule-item {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+    }
+</style>
+{% endblock %}
